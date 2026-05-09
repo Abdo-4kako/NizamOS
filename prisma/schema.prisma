@@ -1,0 +1,207 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// الأدوار (Roles) - تم الدمج لضمان الشمولية
+// ==========================================
+enum Role {
+  SUPER_ADMIN // أنت (صاحب النظام) - للتحكم في كل الشركات
+  ADMIN // مدير الشركة (صاحب المصنع)
+  MANAGER // مدير قسم أو مخزن
+  STAFF // موظف عادي
+  USER // مستخدم عام
+}
+
+enum ItemType {
+  RAW_MATERIAL
+  FINISHED_GOOD
+  SPARE_PART
+}
+
+enum TransactionType {
+  IN
+  OUT
+  TRANSFER
+  ADJUSTMENT
+}
+
+// ==========================================
+// نظام الشركات (Multi-tenancy)
+// ==========================================
+model Tenant {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  // العلاقات المرتبطة بالشركة
+  users            User[]
+  warehouses       Warehouse[]
+  items            Item[]
+  transactions     InventoryTransaction[]
+  suppliers        Supplier[]
+  employees        Employee[] // تم الربط
+  financialRecords FinancialRecord[] // تم الربط
+}
+
+// ==========================================
+// نظام المستخدمين
+// ==========================================
+model User {
+  id       String  @id @default(cuid())
+  name     String?
+  email    String  @unique
+  password String?
+  role     Role    @default(USER)
+
+  // جعل الشركة اختيارية فقط في حالة الـ SUPER_ADMIN
+  tenantId String?
+  tenant   Tenant? @relation(fields: [tenantId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// نظام المخازن والموردين
+// ==========================================
+model Supplier {
+  id        String   @id @default(uuid())
+  tenantId  String
+  name      String
+  phone     String?
+  email     String?
+  createdAt DateTime @default(now())
+
+  tenant          Tenant            @relation(fields: [tenantId], references: [id])
+  PurchaseInvoice PurchaseInvoice[]
+}
+
+model Warehouse {
+  id        String   @id @default(uuid())
+  tenantId  String
+  name      String
+  location  String?
+  createdAt DateTime @default(now())
+
+  tenant              Tenant                 @relation(fields: [tenantId], references: [id])
+  transactions        InventoryTransaction[]
+  PurchaseInvoiceItem PurchaseInvoiceItem[]
+
+  @@index([tenantId])
+}
+
+model Item {
+  id        String   @id @default(uuid())
+  tenantId  String
+  sku       String
+  name      String
+  type      ItemType
+  uom       String
+  createdAt DateTime @default(now())
+
+  tenant              Tenant                 @relation(fields: [tenantId], references: [id])
+  transactions        InventoryTransaction[]
+  PurchaseInvoiceItem PurchaseInvoiceItem[]
+
+  @@unique([tenantId, sku])
+}
+
+model InventoryTransaction {
+  id           String          @id @default(uuid())
+  tenantId     String
+  warehouseId  String
+  itemId       String
+  type         TransactionType
+  quantity     Decimal
+  referenceDoc String?
+  notes        String?
+  createdAt    DateTime        @default(now())
+
+  tenant    Tenant    @relation(fields: [tenantId], references: [id])
+  warehouse Warehouse @relation(fields: [warehouseId], references: [id])
+  item      Item      @relation(fields: [itemId], references: [id])
+
+  @@index([tenantId, itemId, warehouseId])
+}
+
+// ==========================================
+// قسم شؤون العاملين والمرتبات (HR & Payroll)
+// ==========================================
+model Employee {
+  id         String   @id @default(cuid())
+  tenantId   String
+  name       String
+  position   String
+  department String
+  baseSalary Float
+  status     String   @default("ACTIVE")
+  joinDate   DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id]) // تم إضافة العلاقة
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// قسم المحاسبة والمراجعة المالية (Accounting)
+// ==========================================
+model FinancialRecord {
+  id          String   @id @default(cuid())
+  tenantId    String
+  type        String // "INCOME" أو "EXPENSE"
+  category    String // "SALARY", "SALES", "RENT", "OTHER"
+  amount      Float
+  description String?
+  date        DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id]) // تم إضافة العلاقة
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// جدول الفاتورة الأساسي
+model PurchaseInvoice {
+  id          String   @id @default(cuid())
+  invoiceNo   String // رقم الفاتورة المرجعي
+  date        DateTime @default(now())
+  totalAmount Decimal  @default(0)
+  notes       String?
+
+  // العلاقات
+  supplierId String
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+
+  tenantId String
+  // لو جدول المصنع عندك اسمه مختلف (مثلا User أو Tenant) عدله هنا
+
+  items PurchaseInvoiceItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// جدول الأصناف اللي جوه الفاتورة (عشان الفاتورة ممكن يكون فيها أكتر من صنف)
+model PurchaseInvoiceItem {
+  id        String  @id @default(cuid())
+  quantity  Decimal
+  unitPrice Decimal
+  total     Decimal
+
+  // العلاقات
+  purchaseInvoiceId String
+  invoice           PurchaseInvoice @relation(fields: [purchaseInvoiceId], references: [id], onDelete: Cascade)
+
+  itemId String
+  item   Item   @relation(fields: [itemId], references: [id])
+
+  warehouseId String
+  warehouse   Warehouse @relation(fields: [warehouseId], references: [id])
+}
