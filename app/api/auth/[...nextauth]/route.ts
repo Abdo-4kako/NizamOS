@@ -1,63 +1,30 @@
-import NextAuth, { NextAuthOptions } from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
-import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
+import { NextResponse } from "next/server";
 
 const prisma = new PrismaClient();
 
-export const authOptions: NextAuthOptions = {
-  providers: [
-    CredentialsProvider({
-      name: "Credentials",
-      credentials: {
-        email: { label: "Email", type: "text" },
-        password: { label: "Password", type: "password" }
+export async function GET() {
+  const hashedPassword = await bcrypt.hash("admin123", 10);
+
+  try {
+    const setup = await prisma.tenant.create({
+      data: {
+        name: "مصنع نظام أوس الرئيسي",
+        users: {
+          create: {
+            name: "م. عبد التواب",
+            email: "admin@nizamos.com",
+            password: hashedPassword,
+            role: "ADMIN", // التعديل هنا: غيرنا OWNER لـ ADMIN
+          },
+        },
       },
-      async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null;
+    });
 
-        const user = await prisma.user.findUnique({
-          where: { email: credentials.email }
-        });
-
-        if (!user || !user.password) return null;
-
-        const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
-        if (!isPasswordValid) return null;
-
-        // بنرجع الداتا ونحول أي null لنص فاضي عشان نرضي TypeScript
-        return {
-          id: user.id,
-          name: user.name || "",
-          email: user.email,
-          role: user.role || "USER",
-          tenantId: user.tenantId || "",
-        };
-      }
-    })
-  ],
-  callbacks: {
-    async jwt({ token, user }) {
-      if (user) {
-        token.id = user.id;
-        token.role = user.role;
-        token.tenantId = user.tenantId || "";
-      }
-      return token;
-    },
-    async session({ session, token }) {
-      if (session.user) {
-        session.user.id = token.id as string;
-        session.user.role = token.role as string;
-        session.user.tenantId = token.tenantId as string;
-      }
-      return session;
-    }
-  },
-  pages: { signIn: '/login' },
-  session: { strategy: "jwt", maxAge: 30 * 24 * 60 * 60 },
-  secret: process.env.NEXTAUTH_SECRET,
-};
-
-const handler = NextAuth(authOptions);
-export { handler as GET, handler as POST };
+    return NextResponse.json({ success: true, setup });
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json({ error: "البيانات موجودة بالفعل أو حدث خطأ" }, { status: 500 });
+  }
+}
