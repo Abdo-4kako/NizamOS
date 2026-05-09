@@ -1,20 +1,19 @@
+import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
-
-const prisma = new PrismaClient();
 
 export async function GET() {
   try {
     const hashedPassword = await bcrypt.hash("123456", 10);
 
-    const tenant = await prisma.tenant.create({
+    // تغيير الإيميل مؤقتاً عشان نتأكد إن المشكلة مش "تكرار بيانات"
+    const setup = await prisma.tenant.create({
       data: {
         name: "مصنع نظام أوس الرئيسي",
         users: {
           create: {
             name: "م. عبد التواب",
-            email: "admin@nizamos.com",
+            email: `admin_${Date.now()}@nizamos.com`, // إيميل فريد في كل مرة
             password: hashedPassword,
             role: "OWNER",
           },
@@ -22,9 +21,15 @@ export async function GET() {
       },
     });
 
-    return NextResponse.json({ message: "تم إنشاء الحساب بنجاح!", tenant });
+    return NextResponse.json({ message: "تم إنشاء الحساب بنجاح!", setup });
   } catch (error) {
-    console.error("Setup Error:", error); 
-    return NextResponse.json({ error: "حدث خطأ أو الحساب موجود بالفعل" }, { status: 500 });
+    // اطبع الإيرور هنا في الـ Terminal عشان نشوفه
+    console.error("CRITICAL SETUP ERROR:", error);
+    
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    return NextResponse.json({ 
+      error: "حدث خطأ أثناء الإعداد", 
+      details: errorMessage 
+    }, { status: 500 });
   }
 }

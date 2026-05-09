@@ -1,9 +1,9 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma"; 
 import DashboardClient from "./DashboardClient";
 
 export const dynamic = "force-dynamic";
 
-const prisma = new PrismaClient();
+// الخطوة 2: حذفنا السطر اللي كان فيه const prisma = new PrismaClient()
 
 export default async function DashboardPage() {
   // 1. التأكد من وجود الشركة (Tenant)
@@ -17,13 +17,12 @@ export default async function DashboardPage() {
 
   const tenantId = defaultTenant.id;
 
-  // 2. جلب الإحصائيات (العد) وأحدث الحركات بالتوازي لتسريع تحميل الصفحة
+  // 2. جلب الإحصائيات وأحدث الحركات بالتوازي
   const [warehousesCount, itemsCount, transactionsCount, rawRecentTransactions] = await Promise.all([
-    prisma.warehouse.count({ where: { tenantId } }), // عد المستودعات
-    prisma.item.count({ where: { tenantId } }),      // عد الأصناف
-    prisma.inventoryTransaction.count({ where: { tenantId } }), // عد الحركات
+    prisma.warehouse.count({ where: { tenantId } }), 
+    prisma.item.count({ where: { tenantId } }),      
+    prisma.inventoryTransaction.count({ where: { tenantId } }), 
     
-    // جلب أحدث 5 حركات مخزنية
     prisma.inventoryTransaction.findMany({
       where: { tenantId },
       include: {
@@ -35,14 +34,14 @@ export default async function DashboardPage() {
     })
   ]);
 
-  // 3. تجميع الأرقام في كائن واحد
+  // 3. تجميع الأرقام
   const stats = {
     warehouses: warehousesCount,
     items: itemsCount,
     transactions: transactionsCount,
   };
 
-  // 4. تهيئة الحركات للواجهة (تنسيق التاريخ والأرقام)
+  // 4. تهيئة الحركات للواجهة
   const recentTransactions = rawRecentTransactions.map(tx => ({
     id: tx.id,
     type: tx.type,

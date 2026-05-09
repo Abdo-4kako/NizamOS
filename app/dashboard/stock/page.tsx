@@ -1,9 +1,8 @@
-import { PrismaClient } from "@prisma/client";
 import StockClient from "./StockClient";
+// 1. الاستيراد المظبوط بتاعنا اللي بيحل كل المشاكل
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
-
-const prisma = new PrismaClient();
 
 export default async function StockPage() {
   // 1. التأكد من الشركة (Tenant)
@@ -52,7 +51,6 @@ export default async function StockPage() {
       warehouseMap.get(tx.warehouseId)!.balance += actualQty;
     });
 
-    // فلترة المستودعات عشان نعرض بس اللي فيها رصيد أكبر من صفر
     const activeWarehouses = Array.from(warehouseMap.values()).filter(w => w.balance > 0);
 
     return {
@@ -65,6 +63,5 @@ export default async function StockPage() {
     };
   });
 
-  // 4. إرسال البيانات الجاهزة للواجهة
   return <StockClient stockData={stockData} />;
 }

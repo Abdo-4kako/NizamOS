@@ -4,14 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { 
   ArrowLeft, ArrowRight, ShieldCheck, Zap, BarChart3, Globe, 
-  CheckCircle2, Command, ChevronRight, Languages,
-  Smartphone, Bell, ScanLine, TrendingUp, LayoutDashboard, Database, Activity,
+  CheckCircle2, Command, Languages,
+  Smartphone, Bell, ScanLine, TrendingUp, LayoutDashboard, Database,
   Menu, X, ArrowUpRight, ArrowDownRight, Package, Users
 } from "lucide-react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 
 export default function SaaSPage() {
-  // اللغة الافتراضية أصبحت الإنجليزية
   const [lang, setLang] = useState<'ar' | 'en'>('en');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -188,7 +187,7 @@ export default function SaaSPage() {
 
       {/* 2. Abstract Glow Orbs & Grid Pattern */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-size-[4rem_4rem]"></div>
         <div className="absolute top-[-10%] left-[-10%] w-[60%] md:w-[40%] h-[50%] rounded-full bg-[#00C896]/10 blur-[120px]"></div>
         <div className="absolute bottom-[-10%] right-[-10%] w-[60%] md:w-[40%] h-[50%] rounded-full bg-blue-600/10 blur-[120px]"></div>
       </div>
@@ -197,7 +196,7 @@ export default function SaaSPage() {
       <nav className="fixed top-0 left-0 w-full z-40 py-3 lg:py-4 border-b border-white/5 bg-[#0C0E14]/80 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between text-white">
           <div className="flex items-center gap-2 group cursor-pointer">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 bg-gradient-to-br from-[#00C896] to-emerald-600 rounded-md flex items-center justify-center text-[#0C0E14] shadow-[0_0_15px_rgba(0,200,150,0.5)]">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 bg-linear-to-br from-[#00C896] to-emerald-600 rounded-md flex items-center justify-center text-[#0C0E14] shadow-[0_0_15px_rgba(0,200,150,0.5)]">
               <Command size={16} strokeWidth={3} />
             </div>
             <span className="font-bold text-base sm:text-lg tracking-wider">NizamOS</span>
@@ -261,10 +260,9 @@ export default function SaaSPage() {
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00C896]/10 border border-[#00C896]/20 text-[#00C896] text-[9px] sm:text-[10px] font-bold mb-5 sm:mb-6 backdrop-blur-md">
               <Zap size={12} fill="currentColor" /> {t.hero.badge}
             </div>
-            {/* تصغير العناوين لتصبح أكثر احترافية وأقل ضخامة */}
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-4 sm:mb-5 leading-tight text-white tracking-tight">
               {t.hero.title} <br className="hidden sm:block"/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C896] to-teal-400">{t.hero.titleGradient}</span>
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-[#00C896] to-teal-400">{t.hero.titleGradient}</span>
             </h1>
             <p className="text-slate-400 text-xs sm:text-sm md:text-base max-w-xl mx-auto mb-8 leading-relaxed">
               {t.hero.desc}
@@ -292,14 +290,14 @@ export default function SaaSPage() {
             </motion.div>
         </section>
 
-        {/* === DASHBOARD MOCKUP (RESIZED & COMPACT) === */}
+        {/* === DASHBOARD MOCKUP === */}
         <section className="max-w-5xl mx-auto px-4 md:px-6 mb-24 perspective-1000">
           <motion.div 
             initial={{ opacity: 0, rotateX: 10, y: 30 }}
             whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="w-full bg-[#11141D] border border-white/10 rounded-[1.5rem] shadow-[0_20px_80px_-20px_rgba(0,200,150,0.2)] flex flex-col overflow-hidden"
+            className="w-full bg-[#11141D] border border-white/10 rounded-3xl shadow-[0_20px_80px_-20px_rgba(0,200,150,0.2)] flex flex-col overflow-hidden"
           >
             {/* Window Mac Header */}
             <div className="h-10 bg-[#0C0E14] border-b border-white/5 flex items-center px-4 gap-2">
@@ -313,7 +311,7 @@ export default function SaaSPage() {
 
             <div className="flex flex-col lg:flex-row p-4 sm:p-5 gap-4">
               
-              {/* Sidebar Skeleton (Compact) */}
+              {/* Sidebar Skeleton */}
               <div className="hidden lg:flex flex-col gap-3 w-48 border-l border-white/5 pl-4">
                 <div className="flex items-center gap-2 px-3 py-2 bg-[#00C896]/10 text-[#00C896] rounded-lg font-bold text-xs">
                   <LayoutDashboard size={14}/> Dashboard
@@ -352,7 +350,7 @@ export default function SaaSPage() {
                     <h5 className="text-white text-xs font-bold mb-3 flex items-center gap-1.5">
                       <Database size={14} className="text-[#00C896]"/> {t.dashboard.table.title}
                     </h5>
-                    <table className="w-full text-xs text-start min-w-[450px]">
+                    <table className="w-full text-xs text-start min-w-112.5">
                       <thead className="text-slate-500 border-b border-white/5">
                         <tr>
                           {t.dashboard.table.headers.map((h, i) => <th key={i} className="pb-2 font-medium px-2">{h}</th>)}
@@ -383,7 +381,7 @@ export default function SaaSPage() {
                     <div className="flex-1 flex items-end justify-between gap-1.5 mt-auto h-24">
                       {[40, 60, 45, 90, 65, 100, 80].map((h, i) => (
                         <div key={i} className="w-full bg-slate-800 rounded-t-sm relative group">
-                          <div className="absolute bottom-0 w-full bg-gradient-to-t from-[#00C896]/20 to-[#00C896] rounded-t-sm transition-all duration-500 group-hover:from-teal-400" style={{ height: `${h}%` }}></div>
+                          <div className="absolute bottom-0 w-full bg-linear-to-t from-[#00C896]/20 to-[#00C896] rounded-t-sm transition-all duration-500 group-hover:from-teal-400" style={{ height: `${h}%` }}></div>
                         </div>
                       ))}
                     </div>
@@ -395,7 +393,7 @@ export default function SaaSPage() {
           </motion.div>
         </section>
 
-        {/* === FEATURES BENTO GRID (COMPACT) === */}
+        {/* === FEATURES BENTO GRID === */}
         <section id="features" className="max-w-6xl mx-auto px-4 md:px-6 py-16">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-4xl font-black text-white mb-3">{t.features.title}</h2>
@@ -415,15 +413,15 @@ export default function SaaSPage() {
           </div>
         </section>
 
-        {/* === MOBILE PHONE SECTION (SMALLER MOCKUP) === */}
+        {/* === MOBILE PHONE SECTION === */}
         <section className="py-20 relative overflow-hidden border-y border-white/5 bg-[#0A0C10]">
-          <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#00C896]/10 via-[#0C0E14] to-[#0C0E14] z-0 pointer-events-none"></div>
+          <div className="absolute top-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-[#00C896]/10 via-[#0C0E14] to-[#0C0E14] z-0 pointer-events-none"></div>
           
           <div className="max-w-6xl mx-auto px-4 md:px-6 relative z-10 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
             
-            {/* Resized Mobile Phone Mockup */}
+            {/* Mobile Phone Mockup */}
             <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="w-full lg:w-1/2 flex justify-center order-2 lg:order-1">
-              <div className="w-[240px] sm:w-[260px] h-[480px] sm:h-[520px] bg-[#0C0E14] border-[6px] border-slate-800 rounded-[2.5rem] shadow-[0_0_40px_rgba(0,0,0,0.5)] relative overflow-hidden flex-shrink-0 ring-1 ring-white/10">
+              <div className="w-60 sm:w-65 h-120 sm:h-130 bg-[#0C0E14] border-[6px] border-slate-800 rounded-[2.5rem] shadow-[0_0_40px_rgba(0,0,0,0.5)] relative overflow-hidden shrink-0 ring-1 ring-white/10">
                 {/* Notch */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-slate-800 rounded-b-xl z-20"></div>
                 
@@ -438,7 +436,7 @@ export default function SaaSPage() {
                   </div>
                   
                   {/* Gradient Balance Card */}
-                  <div className="bg-gradient-to-br from-[#00C896] to-teal-700 rounded-xl p-4 text-[#0C0E14] shadow-md mt-1 relative overflow-hidden">
+                  <div className="bg-linear-to-br from-[#00C896] to-teal-700 rounded-xl p-4 text-[#0C0E14] shadow-md mt-1 relative overflow-hidden">
                     <div className="absolute top-[-20%] right-[-10%] w-16 h-16 bg-white/20 rounded-full blur-xl"></div>
                     <p className="text-[10px] font-bold opacity-80 mb-1">{t.mobileSection.appMockup.balance}</p>
                     <h4 className="text-xl font-black">{t.mobileSection.appMockup.val}</h4>
@@ -469,7 +467,7 @@ export default function SaaSPage() {
               </div>
             </motion.div>
 
-            {/* Text Side (Resized Typography) */}
+            {/* Text Side */}
             <div className="w-full lg:w-1/2 order-1 lg:order-2 text-center lg:text-start">
               <div className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1 rounded bg-[#00C896]/10 border border-[#00C896]/20 text-[#00C896] text-[10px] font-bold mb-5">
                 <Smartphone size={12} /> {t.mobileSection.tag}
@@ -480,7 +478,7 @@ export default function SaaSPage() {
               <div className="space-y-4 flex flex-col items-center lg:items-start">
                 {t.mobileSection.features.map((feat, i) => (
                   <div key={i} className={`flex items-center gap-3 ${isAr ? 'lg:flex-row-reverse' : ''}`}>
-                    <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#00C896] shadow-inner flex-shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-[#00C896] shadow-inner shrink-0">
                       {feat.icon}
                     </div>
                     <span className="text-slate-300 font-medium text-xs sm:text-sm">{feat.text}</span>
@@ -501,7 +499,7 @@ export default function SaaSPage() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 items-center">
             {Object.entries(t.pricing.tiers).map(([key, tier]) => (
-              <div key={key} className={`rounded-2xl p-6 md:p-8 transition-all ${key === 'business' ? 'bg-gradient-to-b from-[#11141D] to-[#0C0E14] text-white shadow-2xl scale-100 lg:scale-105 border border-[#00C896]/40 relative overflow-hidden' : 'bg-white/5 text-white border border-white/10'}`}>
+              <div key={key} className={`rounded-2xl p-6 md:p-8 transition-all ${key === 'business' ? 'bg-linear-to-b from-[#11141D] to-[#0C0E14] text-white shadow-2xl scale-100 lg:scale-105 border border-[#00C896]/40 relative overflow-hidden' : 'bg-white/5 text-white border border-white/10'}`}>
                 {key === 'business' && <div className="absolute top-0 right-0 w-24 h-24 bg-[#00C896]/10 blur-[30px] rounded-full"></div>}
                 {key === 'business' && <div className="text-[9px] font-bold bg-[#00C896] text-[#0C0E14] inline-block px-2 py-0.5 rounded-full mb-3 uppercase tracking-wider">Most Popular</div>}
                 <h3 className="text-lg font-bold mb-1.5">{tier.name}</h3>
@@ -526,7 +524,7 @@ export default function SaaSPage() {
 
         {/* === CTA BANNER === */}
         <section className="px-4 md:px-6 pb-20">
-          <div className="max-w-4xl mx-auto bg-gradient-to-r from-[#11141D] to-[#0C0E14] border border-[#00C896]/20 rounded-2xl p-8 md:p-12 text-center text-white relative overflow-hidden shadow-[0_0_40px_rgba(0,200,150,0.1)]">
+          <div className="max-w-4xl mx-auto bg-linear-to-r from-[#11141D] to-[#0C0E14] border border-[#00C896]/20 rounded-2xl p-8 md:p-12 text-center text-white relative overflow-hidden shadow-[0_0_40px_rgba(0,200,150,0.1)]">
             <div className="absolute top-0 right-0 w-48 h-48 bg-[#00C896]/10 rounded-full blur-[60px]"></div>
             <h2 className="text-2xl md:text-4xl font-black mb-4 relative z-10 leading-tight">{t.ctaSection.title}</h2>
             <p className="text-slate-400 mb-8 text-sm md:text-base relative z-10 max-w-lg mx-auto">{t.ctaSection.desc}</p>

@@ -1,10 +1,10 @@
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "@/lib/prisma"; // التعديل الجوهري: استيراد النسخة المركزية
 import EmployeesClient from "./EmployeesClient";
 import { revalidatePath } from "next/cache";
 
 export const dynamic = "force-dynamic";
 
-const prisma = new PrismaClient();
+// مفيش const prisma = new PrismaClient() هنا خلاص!
 
 export default async function EmployeesPage() {
   // 1. التأكد من الشركة

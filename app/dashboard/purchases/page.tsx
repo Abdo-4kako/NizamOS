@@ -1,9 +1,7 @@
-import { PrismaClient } from "@prisma/client";
 import PurchasesClient from "./PurchasesClient";
 import { revalidatePath } from "next/cache";
-import nodemailer from "nodemailer"; // <-- استيراد مكتبة الإيميلات
-
-const prisma = new PrismaClient();
+import nodemailer from "nodemailer"; 
+import { prisma } from "@/lib/prisma"; 
 
 interface InvoiceItemData {
   itemId: string;
@@ -37,7 +35,6 @@ export default async function PurchasesPage() {
     _count: inv._count
   }));
 
-  // دالة الحفظ (Server Action) 
   async function addPurchaseInvoice(formData: FormData) {
     "use server";
     
@@ -56,7 +53,6 @@ export default async function PurchasesPage() {
     }, 0);
 
     try {
-      // 1. تسجيل الفاتورة وتحديث المخازن
       await prisma.$transaction(async (tx) => {
         await tx.purchaseInvoice.create({
           data: {
@@ -91,7 +87,6 @@ export default async function PurchasesPage() {
         }
       });
 
-      // 2. إرسال الإيميل للمدير (بتحصل بس لو الترانزاكشن نجحت والمخزن اتحدث)
       try {
         const transporter = nodemailer.createTransport({
           service: "gmail",
@@ -101,10 +96,8 @@ export default async function PurchasesPage() {
           },
         });
 
-        // هنجيب اسم المورد عشان نكتبه في الإيميل
         const supplierName = suppliers.find(s => s.id === supplierId)?.name || "مورد غير مسجل";
 
-        // تصميم الإيميل ليكون متناسق مع ألوان الـ SaaS بتاعنا
         const mailOptions = {
           from: `"NizamOS" <${process.env.EMAIL_USER}>`,
           to: process.env.ADMIN_EMAIL,
@@ -145,11 +138,9 @@ export default async function PurchasesPage() {
         await transporter.sendMail(mailOptions);
         console.log("Email sent successfully!");
       } catch (emailError) {
-        // بنطبع خطأ الإيميل في السيرفر بس مش بنعطل تسجيل الفاتورة
         console.error("Failed to send email:", emailError);
       }
 
-      // 3. تحديث الواجهة
       revalidatePath("/dashboard/purchases");
       revalidatePath("/dashboard/stock"); 
       revalidatePath("/dashboard/transactions"); 

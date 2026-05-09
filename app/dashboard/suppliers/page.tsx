@@ -1,10 +1,9 @@
-import { PrismaClient } from "@prisma/client";
 import SuppliersClient from "./SuppliersClient";
 import { revalidatePath } from "next/cache";
+// 1. الاستيراد السحري بتاعنا لتوحيد الاتصال بقاعدة البيانات
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
-
-const prisma = new PrismaClient();
 
 export default async function SuppliersPage() {
   // 1. البحث عن الشركة (Tenant) مش اليوزر

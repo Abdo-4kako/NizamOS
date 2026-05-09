@@ -1,10 +1,10 @@
-import { PrismaClient, Role } from "@prisma/client";
+import { Role } from "@prisma/client";
 import TeamClient from "./TeamClient";
 import { revalidatePath } from "next/cache";
+// 1. استيراد النسخة الجاهزة بتاعتنا بدل بناء واحدة جديدة
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
-
-const prisma = new PrismaClient();
 
 export default async function TeamPage() {
   // 1. التأكد من وجود الشركة

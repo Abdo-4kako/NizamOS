@@ -49,11 +49,11 @@ export default function BillingPage() {
   const isAr = lang === 'ar';
 
   return (
-    <div className={`min-h-[100dvh] bg-[#0C0E14] text-slate-300 p-4 sm:p-6 md:p-8 lg:p-10 relative overflow-hidden ${t.font}`} dir={t.dir}>
+    <div className={`min-h-dvh bg-[#0C0E14] text-slate-300 p-4 sm:p-6 md:p-8 lg:p-10 relative overflow-hidden ${t.font}`} dir={t.dir}>
       
       {/* Abstract Background Elements */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:3rem_3rem]"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-size-[3rem_3rem]"></div>
         <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-[#00C896]/10 blur-[100px]"></div>
       </div>
 
@@ -73,7 +73,7 @@ export default function BillingPage() {
         </div>
 
         {/* Trial Alert Banner */}
-        <div className={`bg-gradient-to-r ${isAr ? 'from-[#00C896]/10 to-transparent' : 'from-transparent to-[#00C896]/10'} border border-[#00C896]/20 rounded-2xl sm:rounded-3xl p-5 sm:p-8 mb-8 sm:mb-12 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 backdrop-blur-sm relative overflow-hidden`}>
+        <div className={`bg-linear-to-r ${isAr ? 'from-[#00C896]/10 to-transparent' : 'from-transparent to-[#00C896]/10'} border border-[#00C896]/20 rounded-2xl sm:rounded-3xl p-5 sm:p-8 mb-8 sm:mb-12 flex flex-col md:flex-row items-center justify-between gap-5 sm:gap-6 backdrop-blur-sm relative overflow-hidden`}>
           <div className={`absolute top-0 ${isAr ? 'right-0' : 'left-0'} w-32 h-32 bg-[#00C896]/10 blur-[40px] rounded-full`}></div>
           
           <div className="relative z-10 text-center md:text-start w-full md:w-auto">
@@ -83,7 +83,7 @@ export default function BillingPage() {
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-lg">{t.trialWarning}</p>
           </div>
           
-          <button className="w-full md:w-auto flex items-center justify-center gap-2 px-6 sm:px-8 py-3 bg-[#00C896] text-[#0C0E14] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl hover:bg-[#00a87d] hover:scale-105 transition-all shadow-[0_0_15px_rgba(0,200,150,0.2)] relative z-10 flex-shrink-0">
+          <button className="w-full md:w-auto flex items-center justify-center gap-2 px-6 sm:px-8 py-3 bg-[#00C896] text-[#0C0E14] font-bold text-xs sm:text-sm rounded-lg sm:rounded-xl hover:bg-[#00a87d] hover:scale-105 transition-all shadow-[0_0_15px_rgba(0,200,150,0.2)] relative z-10 shrink-0">
             {t.upgradeBtn}
             {isAr ? <ArrowLeft size={16} /> : <ArrowRight size={16} />}
           </button>
@@ -113,7 +113,7 @@ export default function BillingPage() {
             <div className="space-y-4 sm:space-y-5">
               {t.features.map((feature, i) => (
                 <div key={i} className="flex items-center gap-3 text-slate-300 text-xs sm:text-sm font-medium bg-white/5 p-3 rounded-lg border border-white/5 transition-colors hover:bg-white/10">
-                  <CheckCircle2 size={18} className="text-[#00C896] flex-shrink-0" /> 
+                  <CheckCircle2 size={18} className="text-[#00C896] shrink-0" /> 
                   <span>{feature}</span>
                 </div>
               ))}

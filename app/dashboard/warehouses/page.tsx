@@ -1,10 +1,9 @@
-import { PrismaClient } from "@prisma/client";
 import WarehousesClient from "./WarehousesClient";
 import { revalidatePath } from "next/cache";
+// 1. استيراد النسخة الجاهزة بتاعتنا بدل بناء واحدة جديدة
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
-
-const prisma = new PrismaClient();
 
 export default async function WarehousesPage() {
   // 1. جلب أو إنشاء الشركة الافتراضية

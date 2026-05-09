@@ -1,10 +1,10 @@
-import { PrismaClient, TransactionType } from "@prisma/client";
+import { TransactionType } from "@prisma/client";
 import TransactionsClient from "./TransactionsClient";
 import { revalidatePath } from "next/cache";
+// 1. استيراد النسخة الجاهزة بتاعتنا بدل بناء واحدة جديدة
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
-
-const prisma = new PrismaClient();
 
 export default async function TransactionsPage() {
   // 1. التأكد من وجود الشركة (Tenant)

@@ -1,10 +1,9 @@
-import { PrismaClient, ItemType } from "@prisma/client";
+import { ItemType } from "@prisma/client";
 import ItemsClient from "./ItemsClient";
 import { revalidatePath } from "next/cache";
+import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
-
-const prisma = new PrismaClient();
 
 export default async function ItemsPage() {
   let defaultTenant = await prisma.tenant.findFirst();
@@ -48,10 +47,9 @@ export default async function ItemsPage() {
       revalidatePath("/dashboard/items");
       return { success: true };
 
-    } catch (error) { // التعديل 1: شلنا الـ : any
+    } catch (error) { 
       console.error("Prisma Error:", error);
       
-      // التعديل 2: طريقة آمنة للـ TypeScript عشان نقرأ كود الخطأ
       const err = error as { code?: string };
       
       if (err?.code === 'P2002') {
