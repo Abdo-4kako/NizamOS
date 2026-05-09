@@ -3,20 +3,21 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 // ==========================================
-// الأدوار (Roles) - تم الدمج لضمان الشمولية
+// الأدوار (Roles) - تم إضافة OWNER لحل مشكلة الـ Setup
 // ==========================================
 enum Role {
-  SUPER_ADMIN // أنت (صاحب النظام) - للتحكم في كل الشركات
-  OWNER       // صاحب المصنع أو المالك الأساسي (الرول اللي كان عامل المشكلة)
-  ADMIN       // مدير الشركة 
+  SUPER_ADMIN // صاحب النظام الأساسي
+  OWNER       // صاحب المصنع أو الشركة
+  ADMIN       // مدير النظام داخل الشركة
   MANAGER     // مدير قسم أو مخزن
-  STAFF       // موظف عادي
-  USER        // مستخدم عام
+  STAFF       // موظف
+  USER        // مستخدم
 }
 
 enum ItemType {
@@ -40,14 +41,13 @@ model Tenant {
   name      String
   createdAt DateTime @default(now())
 
-  // العلاقات المرتبطة بالشركة
   users            User[]
   warehouses       Warehouse[]
   items            Item[]
   transactions     InventoryTransaction[]
   suppliers        Supplier[]
-  employees        Employee[] // تم الربط
-  financialRecords FinancialRecord[] // تم الربط
+  employees        Employee[]
+  financialRecords FinancialRecord[]
 }
 
 // ==========================================
@@ -60,7 +60,6 @@ model User {
   password String?
   role     Role    @default(USER)
 
-  // جعل الشركة اختيارية فقط في حالة الـ SUPER_ADMIN
   tenantId String?
   tenant   Tenant? @relation(fields: [tenantId], references: [id])
 
@@ -132,7 +131,7 @@ model InventoryTransaction {
 }
 
 // ==========================================
-// قسم شؤون العاملين والمرتبات (HR & Payroll)
+// قسم شؤون العاملين (HR)
 // ==========================================
 model Employee {
   id         String   @id @default(cuid())
@@ -144,59 +143,53 @@ model Employee {
   status     String   @default("ACTIVE")
   joinDate   DateTime @default(now())
 
-  tenant Tenant @relation(fields: [tenantId], references: [id]) // تم إضافة العلاقة
+  tenant Tenant @relation(fields: [tenantId], references: [id])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 // ==========================================
-// قسم المحاسبة والمراجعة المالية (Accounting)
+// قسم المحاسبة (Financials)
 // ==========================================
 model FinancialRecord {
   id          String   @id @default(cuid())
   tenantId    String
-  type        String // "INCOME" أو "EXPENSE"
-  category    String // "SALARY", "SALES", "RENT", "OTHER"
+  type        String 
+  category    String 
   amount      Float
   description String?
   date        DateTime @default(now())
 
-  tenant Tenant @relation(fields: [tenantId], references: [id]) // تم إضافة العلاقة
+  tenant Tenant @relation(fields: [tenantId], references: [id])
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-// جدول الفاتورة الأساسي
 model PurchaseInvoice {
   id          String   @id @default(cuid())
-  invoiceNo   String // رقم الفاتورة المرجعي
+  invoiceNo   String 
   date        DateTime @default(now())
   totalAmount Decimal  @default(0)
   notes       String?
 
-  // العلاقات
   supplierId String
   supplier   Supplier @relation(fields: [supplierId], references: [id])
 
   tenantId String
-  // لو جدول المصنع عندك اسمه مختلف (مثلا User أو Tenant) عدله هنا
-
-  items PurchaseInvoiceItem[]
+  items    PurchaseInvoiceItem[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-// جدول الأصناف اللي جوه الفاتورة (عشان الفاتورة ممكن يكون فيها أكتر من صنف)
 model PurchaseInvoiceItem {
   id        String  @id @default(cuid())
   quantity  Decimal
   unitPrice Decimal
   total     Decimal
 
-  // العلاقات
   purchaseInvoiceId String
   invoice           PurchaseInvoice @relation(fields: [purchaseInvoiceId], references: [id], onDelete: Cascade)
 
