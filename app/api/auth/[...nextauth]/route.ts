@@ -23,15 +23,15 @@ export const authOptions: NextAuthOptions = {
         if (!user || !user.password) return null;
 
         const isPasswordValid = await bcrypt.compare(credentials.password, user.password);
-        
         if (!isPasswordValid) return null;
 
+        // بنرجع الداتا ونحول أي null لنص فاضي عشان نرضي TypeScript
         return {
           id: user.id,
-          name: user.name,
+          name: user.name || "",
           email: user.email,
-          role: user.role,
-          tenantId: user.tenantId,
+          role: user.role || "USER",
+          tenantId: user.tenantId || "",
         };
       }
     })
@@ -41,26 +41,21 @@ export const authOptions: NextAuthOptions = {
       if (user) {
         token.id = user.id;
         token.role = user.role;
-        token.tenantId = user.tenantId;
+        token.tenantId = user.tenantId || "";
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user) {
-        session.user.id = token.id;
-        session.user.role = token.role;
-        session.user.tenantId = token.tenantId;
+        session.user.id = token.id as string;
+        session.user.role = token.role as string;
+        session.user.tenantId = token.tenantId as string;
       }
       return session;
     }
   },
-  pages: {
-    signIn: '/login',
-  },
-  session: {
-    strategy: "jwt",
-    maxAge: 30 * 24 * 60 * 60,
-  },
+  pages: { signIn: '/login' },
+  session: { strategy: "jwt", maxAge: 30 * 24 * 60 * 60 },
   secret: process.env.NEXTAUTH_SECRET,
 };
 
