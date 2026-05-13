@@ -23,7 +23,6 @@ export async function GET() {
 
     return NextResponse.json({ message: "تم إنشاء الحساب بنجاح!", setup });
   } catch (error) {
-    // اطبع الإيرور هنا في الـ Terminal عشان نشوفه
     console.error("CRITICAL SETUP ERROR:", error);
     
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
