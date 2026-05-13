@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ success: true, message: "تم إنشاء الحساب بنجاح" }, { status: 201 });
-  } catch (error) {
+    } catch {
     return NextResponse.json({ error: "حدث خطأ في الخادم أثناء التسجيل" }, { status: 500 });
   }
 }

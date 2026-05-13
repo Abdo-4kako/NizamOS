@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, Package, ArrowRightLeft, Languages, Activity, ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { Building2, Package, ArrowRightLeft, Languages, Activity, ArrowDownRight, ArrowUpRight, LayoutDashboard } from "lucide-react";
 
 interface DashboardStats {
   warehouses: number;
@@ -30,7 +30,7 @@ export default function DashboardClient({ stats, recentTransactions }: Dashboard
     ar: {
       dir: "rtl" as const,
       font: "font-cairo",
-      title: "نظرة عامة على لوحة التحكم",
+      title: "نظرة عامة على النظام",
       subtitle: "ملخص سريع لنشاط المصنع وحالة المخزون والحركات",
       cards: {
         warehouses: "إجمالي المستودعات",
@@ -81,117 +81,115 @@ export default function DashboardClient({ stats, recentTransactions }: Dashboard
   const isAr = lang === 'ar';
 
   return (
-    <div className={`min-h-[100dvh] bg-[#0C0E14] text-slate-300 p-4 sm:p-6 md:p-8 lg:p-10 relative overflow-hidden ${t.font}`} dir={t.dir}>
+    <div className={`min-h-dvh bg-[#05060A] text-slate-300 p-4 sm:p-6 md:p-8 lg:p-10 relative overflow-hidden ${t.font}`} dir={t.dir}>
       
-      {/* Abstract Background Elements */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:3rem_3rem]"></div>
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00C896]/10 blur-[100px]"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-blue-600/10 blur-[100px]"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-size-[3rem_3rem]"></div>
+        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00E5AA]/10 blur-[120px]"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-teal-900/20 blur-[120px]"></div>
       </div>
 
-      {/* Language Toggle Button */}
       <button 
         onClick={() => setLang(isAr ? 'en' : 'ar')} 
-        className={`absolute top-4 sm:top-6 md:top-8 ${isAr ? 'left-4 sm:left-6 md:left-8' : 'right-4 sm:right-6 md:right-8'} z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] sm:text-xs font-bold hover:bg-white/10 transition-colors backdrop-blur-md`}
+        className={`absolute top-4 sm:top-6 md:top-8 ${isAr ? 'left-4 sm:left-6 md:left-8' : 'right-4 sm:right-6 md:right-8'} z-20 flex items-center gap-2 px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-xs font-bold hover:bg-white/10 hover:border-white/20 transition-all backdrop-blur-md`}
       >
         <Languages size={14} /> {isAr ? 'EN' : 'عربي'}
       </button>
 
       <div className="relative z-10 max-w-7xl mx-auto pt-10 sm:pt-4">
         
-        {/* Header Section */}
         <div className="mb-8 sm:mb-12 text-center sm:text-start">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-2">{t.title}</h1>
-          <p className="text-slate-400 text-xs sm:text-sm font-medium">{t.subtitle}</p>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-3 flex items-center justify-center sm:justify-start gap-4 tracking-tight">
+            <div className="w-12 h-12 bg-linear-to-br from-[#00E5AA]/20 to-[#00E5AA]/5 border border-[#00E5AA]/30 rounded-xl flex items-center justify-center text-[#00E5AA] shadow-[0_0_20px_rgba(0,229,170,0.15)]">
+              <LayoutDashboard size={24} />
+            </div>
+            {t.title}
+          </h1>
+          <p className="text-slate-400 text-sm font-medium">{t.subtitle}</p>
         </div>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 mb-10">
           
-          {/* Warehouses Card */}
-          <div className="bg-[#11141D]/80 backdrop-blur-xl border border-white/10 p-6 rounded-3xl shadow-lg flex items-center justify-between group hover:border-[#00C896]/30 transition-all duration-300">
+          <div className="bg-[#11141D]/80 backdrop-blur-2xl border border-white/10 p-6 sm:p-8 rounded-4xl shadow-xl flex items-center justify-between group hover:border-[#00E5AA]/30 transition-all duration-500 hover:-translate-y-1">
             <div>
-              <p className="text-slate-400 text-sm font-bold mb-1">{t.cards.warehouses}</p>
-              <h3 className="text-4xl font-black text-white font-mono group-hover:text-[#00C896] transition-colors">{stats.warehouses}</h3>
+              <p className="text-slate-400 text-sm font-bold mb-2 uppercase tracking-wide">{t.cards.warehouses}</p>
+              <h3 className="text-4xl sm:text-5xl font-black text-white font-mono group-hover:text-[#00E5AA] transition-colors tracking-tighter">{stats.warehouses}</h3>
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-[#00C896]/10 border border-[#00C896]/20 flex items-center justify-center text-[#00C896]">
-              <Building2 size={24} />
+            <div className="w-16 h-16 rounded-2xl bg-[#00E5AA]/10 border border-[#00E5AA]/20 flex items-center justify-center text-[#00E5AA] shadow-inner group-hover:scale-110 transition-transform duration-500">
+              <Building2 size={28} />
             </div>
           </div>
 
-          {/* Items Card */}
-          <div className="bg-[#11141D]/80 backdrop-blur-xl border border-white/10 p-6 rounded-3xl shadow-lg flex items-center justify-between group hover:border-blue-500/30 transition-all duration-300">
+          <div className="bg-[#11141D]/80 backdrop-blur-2xl border border-white/10 p-6 sm:p-8 rounded-4xl shadow-xl flex items-center justify-between group hover:border-blue-500/30 transition-all duration-500 hover:-translate-y-1">
             <div>
-              <p className="text-slate-400 text-sm font-bold mb-1">{t.cards.items}</p>
-              <h3 className="text-4xl font-black text-white font-mono group-hover:text-blue-400 transition-colors">{stats.items}</h3>
+              <p className="text-slate-400 text-sm font-bold mb-2 uppercase tracking-wide">{t.cards.items}</p>
+              <h3 className="text-4xl sm:text-5xl font-black text-white font-mono group-hover:text-blue-400 transition-colors tracking-tighter">{stats.items}</h3>
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
-              <Package size={24} />
+            <div className="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 shadow-inner group-hover:scale-110 transition-transform duration-500">
+              <Package size={28} />
             </div>
           </div>
 
-          {/* Transactions Card */}
-          <div className="bg-[#11141D]/80 backdrop-blur-xl border border-white/10 p-6 rounded-3xl shadow-lg flex items-center justify-between group hover:border-purple-500/30 transition-all duration-300">
+          <div className="bg-[#11141D]/80 backdrop-blur-2xl border border-white/10 p-6 sm:p-8 rounded-4xl shadow-xl flex items-center justify-between group hover:border-purple-500/30 transition-all duration-500 hover:-translate-y-1">
             <div>
-              <p className="text-slate-400 text-sm font-bold mb-1">{t.cards.transactions}</p>
-              <h3 className="text-4xl font-black text-white font-mono group-hover:text-purple-400 transition-colors">{stats.transactions}</h3>
+              <p className="text-slate-400 text-sm font-bold mb-2 uppercase tracking-wide">{t.cards.transactions}</p>
+              <h3 className="text-4xl sm:text-5xl font-black text-white font-mono group-hover:text-purple-400 transition-colors tracking-tighter">{stats.transactions}</h3>
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
-              <ArrowRightLeft size={24} />
+            <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shadow-inner group-hover:scale-110 transition-transform duration-500">
+              <ArrowRightLeft size={28} />
             </div>
           </div>
 
         </div>
 
-        {/* Recent Transactions Table */}
-        <div className="bg-[#11141D]/80 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-lg">
-          <div className="px-6 py-5 border-b border-white/10 flex items-center gap-3">
-            <Activity className="text-[#00C896]" size={20} />
-            <h2 className="text-lg font-bold text-white">{t.tableTitle}</h2>
+        <div className="bg-[#11141D]/80 backdrop-blur-2xl border border-white/10 rounded-4xl overflow-hidden shadow-xl">
+          {/* تم تعديل الكلاس هنا ليصبح bg-white/5 بدلاً من القيمة المخصصة */}
+          <div className="px-6 sm:px-8 py-6 border-b border-white/5 flex items-center gap-3 bg-white/5">
+            <Activity className="text-[#00E5AA]" size={22} />
+            <h2 className="text-xl font-bold text-white tracking-tight">{t.tableTitle}</h2>
           </div>
           
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-start text-sm min-w-[700px]">
-              <thead className="bg-white/5 text-slate-400 border-b border-white/10 uppercase tracking-wider text-[10px] sm:text-xs">
+            <table className="w-full text-start text-sm min-w-175">
+              <thead className="text-slate-400 border-b border-white/5 uppercase tracking-wider text-xs">
                 <tr>
-                  <th className="px-6 py-4 font-bold">{t.table.type}</th>
-                  <th className="px-6 py-4 font-bold">{t.table.item}</th>
-                  <th className="px-6 py-4 font-bold">{t.table.warehouse}</th>
-                  <th className="px-6 py-4 font-bold">{t.table.qty}</th>
-                  <th className="px-6 py-4 font-bold">{t.table.date}</th>
+                  <th className="px-6 sm:px-8 py-5 font-bold">{t.table.type}</th>
+                  <th className="px-6 sm:px-8 py-5 font-bold">{t.table.item}</th>
+                  <th className="px-6 sm:px-8 py-5 font-bold">{t.table.warehouse}</th>
+                  <th className="px-6 sm:px-8 py-5 font-bold">{t.table.qty}</th>
+                  <th className="px-6 sm:px-8 py-5 font-bold">{t.table.date}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5 text-slate-300">
                 {recentTransactions.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-6 py-12 text-center text-slate-500">
-                      <div className="flex flex-col items-center justify-center">
-                        <Package size={32} className="mb-3 opacity-50" />
-                        <span className="font-medium text-sm">{t.table.empty}</span>
+                    <td colSpan={5} className="px-6 py-20 text-center text-slate-500">
+                      <div className="flex flex-col items-center justify-center gap-4">
+                        <Activity size={40} className="opacity-20" />
+                        <span className="font-medium text-sm md:text-base">{t.table.empty}</span>
                       </div>
                     </td>
                   </tr>
                 ) : (
                   recentTransactions.map((tx) => (
                     <tr key={tx.id} className="hover:bg-white/5 transition-colors group">
-                      <td className="px-6 py-4">
+                      <td className="px-6 sm:px-8 py-5">
                         {tx.type === "IN" ? (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md">
-                            <ArrowDownRight size={14} /> {t.types.IN}
+                          <span className="inline-flex items-center gap-2 text-xs font-bold text-[#00E5AA] bg-[#05060A] border border-[#00E5AA]/20 px-3 py-1.5 rounded-lg shadow-inner">
+                            <ArrowDownRight size={16} /> {t.types.IN}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-red-400 bg-red-500/10 border border-red-500/20 px-2.5 py-1 rounded-md">
-                            <ArrowUpRight size={14} /> {t.types.OUT}
+                          <span className="inline-flex items-center gap-2 text-xs font-bold text-red-400 bg-[#05060A] border border-red-500/20 px-3 py-1.5 rounded-lg shadow-inner">
+                            <ArrowUpRight size={16} /> {t.types.OUT}
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 font-bold text-white">{tx.item}</td>
-                      <td className="px-6 py-4 text-slate-400">{tx.warehouse}</td>
-                      <td className="px-6 py-4 font-mono font-bold text-white">
-                        {tx.type === "IN" ? "+" : "-"}{tx.quantity}
+                      <td className="px-6 sm:px-8 py-5 font-bold text-white text-base">{tx.item}</td>
+                      <td className="px-6 sm:px-8 py-5 text-slate-400 font-medium">{tx.warehouse}</td>
+                      <td className="px-6 sm:px-8 py-5 font-mono font-black text-white text-base tracking-tight">
+                        {tx.type === "IN" ? <span className="text-[#00E5AA]">+</span> : <span className="text-red-400">-</span>}{tx.quantity}
                       </td>
-                      <td className="px-6 py-4 text-slate-400 font-mono text-xs" dir="ltr">{tx.date}</td>
+                      <td className="px-6 sm:px-8 py-5 text-slate-500 font-mono text-xs md:text-sm font-semibold" dir="ltr">{tx.date}</td>
                     </tr>
                   ))
                 )}

@@ -3,10 +3,9 @@
 import { useState, useTransition } from "react";
 import { 
   ShoppingCart, Plus, Trash2, Languages, Loader2, 
-  FileText, Building2, Box, Hash, Calculator 
+  FileText, Box, Calculator 
 } from "lucide-react";
 
-// تعريف الواجهات للبيانات
 interface Supplier { id: string; name: string; }
 interface Item { id: string; name: string; uom: string; }
 interface Warehouse { id: string; name: string; }
@@ -30,7 +29,6 @@ export default function PurchasesClient({
   const [lang, setLang] = useState<'ar' | 'en'>('en');
   const [isPending, startTransition] = useTransition();
 
-  // التعديل هنا: استخدام رقم ثابت (1) كقيمة مبدئية لتجنب خطأ الـ Impure Function في Next.js
   const [invoiceItems, setInvoiceItems] = useState([
     { id: 1, itemId: "", warehouseId: "", quantity: "", price: "" }
   ]);
@@ -85,7 +83,6 @@ export default function PurchasesClient({
   const t = content[lang];
   const isAr = lang === 'ar';
 
-  // حساب الإجمالي لكل سطر وللفاتورة كاملة
   const calculateTotal = () => {
     return invoiceItems.reduce((sum, row) => {
       const q = parseFloat(row.quantity) || 0;
@@ -95,7 +92,6 @@ export default function PurchasesClient({
   };
 
   const handleAddItemRow = () => {
-    // هنا مفيش مشكلة نستخدم Date.now() لأنها بتشتغل كـ Event مش وقت الريندر
     setInvoiceItems([...invoiceItems, { id: Date.now(), itemId: "", warehouseId: "", quantity: "", price: "" }]);
   };
 
@@ -110,28 +106,24 @@ export default function PurchasesClient({
   };
 
   const handleAddInvoice = (formData: FormData) => {
-    // التأكد من أن هناك أصناف
     if(invoiceItems.some(i => !i.itemId || !i.warehouseId || !i.quantity || !i.price)) {
       alert(isAr ? "برجاء إكمال جميع بيانات الأصناف" : "Please fill all items data");
       return;
     }
     
-    // إضافة المصفوفة כـ JSON للفورم داتا
     formData.append("itemsData", JSON.stringify(invoiceItems));
 
     startTransition(async () => {
       await addAction(formData);
-      // ريست بعد النجاح
       setInvoiceItems([{ id: 1, itemId: "", warehouseId: "", quantity: "", price: "" }]);
     });
   };
 
   return (
-    <div className={`min-h-[100dvh] bg-[#0C0E14] text-slate-300 p-4 sm:p-6 md:p-8 lg:p-10 relative overflow-hidden ${t.font}`} dir={t.dir}>
+    <div className={`min-h-dvh bg-[#0C0E14] text-slate-300 p-4 sm:p-6 md:p-8 lg:p-10 relative overflow-hidden ${t.font}`} dir={t.dir}>
       
-      {/* Abstract Background Elements */}
       <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:3rem_3rem]"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-size-[3rem_3rem]"></div>
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#00C896]/10 blur-[100px]"></div>
         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-blue-600/10 blur-[100px]"></div>
       </div>
@@ -142,7 +134,6 @@ export default function PurchasesClient({
 
       <div className="relative z-10 max-w-7xl mx-auto pt-10 sm:pt-4">
         
-        {/* Header */}
         <div className="mb-8 sm:mb-10 text-center sm:text-start">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mb-2 flex items-center justify-center sm:justify-start gap-3">
             <div className="w-10 h-10 bg-[#00C896]/10 border border-[#00C896]/30 rounded-xl flex items-center justify-center text-[#00C896] shadow-[0_0_15px_rgba(0,200,150,0.2)]">
@@ -155,7 +146,6 @@ export default function PurchasesClient({
 
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 sm:gap-8">
           
-          {/* Main Invoice Form (Takes 2 Columns on Desktop) */}
           <div className="xl:col-span-2">
             <div className="bg-[#11141D]/80 backdrop-blur-xl border border-white/10 p-5 sm:p-6 rounded-2xl sm:rounded-3xl shadow-lg">
               <h2 className="text-lg sm:text-xl font-bold mb-5 sm:mb-6 text-white flex items-center gap-2">
@@ -164,7 +154,6 @@ export default function PurchasesClient({
               
               <form action={handleAddInvoice} className="space-y-6">
                 
-                {/* Master Data Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[10px] sm:text-xs font-bold text-slate-400 mb-1.5">{t.labels.supplier}</label>
@@ -179,10 +168,8 @@ export default function PurchasesClient({
                   </div>
                 </div>
 
-                {/* Items Dynamic Grid */}
                 <div className="border border-white/5 bg-white/5 rounded-xl p-4 overflow-x-auto custom-scrollbar">
-                  <div className="min-w-[700px]">
-                    {/* Header Row */}
+                  <div className="min-w-175">
                     <div className="grid grid-cols-12 gap-3 mb-2 text-[10px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider px-2">
                       <div className="col-span-3">{t.labels.item}</div>
                       <div className="col-span-3">{t.labels.warehouse}</div>
@@ -192,7 +179,6 @@ export default function PurchasesClient({
                       <div className="col-span-1 text-center"></div>
                     </div>
 
-                    {/* Dynamic Rows */}
                     <div className="space-y-2">
                       {invoiceItems.map((row) => (
                         <div key={row.id} className="grid grid-cols-12 gap-3 items-center bg-[#0C0E14] p-2 rounded-lg border border-white/5 hover:border-white/10 transition-colors">
@@ -227,13 +213,11 @@ export default function PurchasesClient({
                     </div>
                   </div>
 
-                  {/* Add Row Button */}
                   <button type="button" onClick={handleAddItemRow} className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#00C896] hover:bg-[#00C896]/10 px-3 py-1.5 rounded-md transition-colors border border-transparent hover:border-[#00C896]/20">
                     <Plus size={14} /> {t.labels.addObj}
                   </button>
                 </div>
 
-                {/* Footer Notes & Totals */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
                   <div>
                     <label className="block text-[10px] sm:text-xs font-bold text-slate-400 mb-1.5">{t.labels.notes}</label>
@@ -257,9 +241,8 @@ export default function PurchasesClient({
             </div>
           </div>
 
-          {/* Recent Invoices List */}
           <div className="xl:col-span-1">
-            <div className="bg-[#11141D]/80 backdrop-blur-xl border border-white/10 rounded-2xl sm:rounded-3xl p-5 shadow-lg h-full max-h-[800px] flex flex-col">
+            <div className="bg-[#11141D]/80 backdrop-blur-xl border border-white/10 rounded-2xl sm:rounded-3xl p-5 shadow-lg h-full max-h-200 flex flex-col">
               <h2 className="text-lg font-bold mb-4 text-white flex items-center gap-2 border-b border-white/5 pb-4">
                  <FileText size={18} className="text-blue-400"/> {t.recentTitle}
               </h2>
